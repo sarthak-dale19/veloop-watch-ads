@@ -1,0 +1,6 @@
+.content { display: flex; flex-direction: column; gap: 20px; padding: 20px clamp(14px, 2.5vw, 32px) 40px; width: 100%; max-width: 1600px; margin: 0 auto; }
+.stats { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.sectionHead { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+.sectionHead h2 { font-size: 1.15rem; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.sectionHead h2 span { font-size: .72rem; font-weight: 600; color: var(--primary-2); background: rgba(124, 92, 255, .15); padding: 3px 10px; border-radius: 99px; }
+.insights { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }

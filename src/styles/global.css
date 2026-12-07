@@ -1,0 +1,29 @@
+/* Global design tokens – VELOOP dark fintech theme */
+:root {
+  --bg: #0b0b1a;
+  --surface: #14142b;
+  --surface-2: #1b1b38;
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #f1f1fa;
+  --muted: #9a9ab8;
+  --primary: #7c5cff;
+  --primary-2: #a78bfa;
+  --gold: #ffc247;
+  --green: #34d399;
+  --blue: #5aa9ff;
+  --orange: #ff9f43;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button { font-family: inherit; }
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
