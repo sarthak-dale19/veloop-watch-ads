@@ -20,8 +20,20 @@
 .menuBtn, .iconBtn { background: var(--surface); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; position: relative; }
 .menuBtn { display: none; }
 .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; }
-.balance { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--border); padding: 8px 14px; border-radius: 99px; font-size: .85rem; font-weight: 600; white-space: nowrap; }
-.avatar { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), #3b2bb3); display: grid; place-items: center; font-weight: 700; font-size: .85rem; }
+.balance { display: flex; align-items: center; gap: 7px; background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 99px; font-size: .85rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.avatar { width: 40px; height: 40px; border-radius: 50%; border: 0; color: #fff; background: linear-gradient(135deg, var(--primary), #3b2bb3); display: grid; place-items: center; font-weight: 700; font-size: .85rem; cursor: pointer; flex: none; }
+.dropWrap { position: relative; }
+.dropdown { position: absolute; right: 0; top: calc(100% + 10px); width: 250px; background: var(--surface); border: 1px solid rgba(167, 139, 250, .28); border-radius: 16px; padding: 12px; box-shadow: 0 18px 40px rgba(0, 0, 0, .55); z-index: 60; display: flex; flex-direction: column; gap: 8px; }
+.dropHead { display: flex; align-items: center; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border); font-size: .85rem; }
+.dropHead small { color: var(--gold); font-size: .72rem; }
+.dropHead button { background: none; border: 0; color: var(--primary-2); font-size: .72rem; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.dropItem { display: flex; gap: 10px; align-items: flex-start; font-size: .8rem; padding: 6px; border-radius: 10px; background: var(--surface-2); }
+.dropItem small { display: block; color: var(--muted); font-size: .72rem; }
+.dropStat { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; padding: 4px 2px; }
+.dropStat span { color: var(--muted); }
+.dropAction { width: 100%; border: 0; border-radius: 10px; padding: 9px; background: var(--primary); color: #fff; font-size: .82rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
+.dropLink { width: 100%; border: 0; background: transparent; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 10px; font-size: .84rem; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.dropLink:hover { background: var(--surface-2); }
 
 @media (max-width: 991px) {
   .main { margin-left: 0; }
@@ -30,4 +42,10 @@
   .backdrop.show { display: block; position: fixed; inset: 0; background: rgba(0, 0, 0, .6); z-index: 40; }
   .menuBtn { display: grid; }
 }
-@media (max-width: 575px) { .balance { padding: 8px 10px; font-size: .78rem; } .avatar, .iconBtn { display: none; } }
+@media (max-width: 575px) {
+  .topbar { gap: 8px; padding: 12px 14px; }
+  .title h1 { font-size: 1.05rem; }
+  .title p { display: none; }
+  .balance { padding: 7px 10px; font-size: .76rem; gap: 5px; }
+  .iconBtn, .avatar { width: 36px; height: 36px; }
+}

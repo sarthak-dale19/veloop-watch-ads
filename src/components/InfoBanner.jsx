@@ -3,7 +3,7 @@ import { MIN_WITHDRAWAL } from '../utils/constants';
 import styles from './Sections.module.css';
 
 /** Reward information banner + bonus banner (redirects to /watchAd-bonus). */
-export default function InfoBanner() {
+export default function InfoBanner({ onBonus }) {
   return (
     <>
       <section className={styles.info}>
@@ -14,9 +14,9 @@ export default function InfoBanner() {
         </div>
         <a href="#how" className={styles.ghostBtn}>Learn More</a>
       </section>
-      <a href="/watchAd-bonus" className={styles.bonus}>
+      <button type="button" onClick={onBonus} className={styles.bonus}>
         <Zap size={18} /> <b>Bonus Rewards:</b> Complete bonus ads for extra VEs <ArrowRight size={16} />
-      </a>
+      </button>
     </>
   );
 }

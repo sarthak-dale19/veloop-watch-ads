@@ -10,6 +10,7 @@ import AdModal from '../components/AdModal';
 import { AdSkeletons, EmptyState } from '../components/AdStates';
 import { Streak, RecentEarnings, WeeklyEarnings } from '../components/Insights';
 import HowItWorks from '../components/HowItWorks';
+import { DashboardView, RewardsView, WalletView, HistoryView, ProfileView, SettingsView, HelpView, PremiumModal } from '../components/SecondaryPages';
 import useAdsData from '../hooks/useAdsData';
 import layout from '../components/Layout.module.css';
 import styles from './WatchAds.module.css';
@@ -20,54 +21,75 @@ export default function WatchAds() {
   const { loading, ads, stats, recent, completeAd, refresh } = useAdsData();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(null);
+  const [activePage, setActivePage] = useState('Watch Ads');
+  const [premiumOpen, setPremiumOpen] = useState(false);
 
   const availableCount = ads.filter((a) => a.status === 'available').length;
 
   const handleClaim = (ad) => { completeAd(ad); setActive(null); };
 
+  const renderPage = () => {
+    switch (activePage) {
+      case 'Dashboard': return <DashboardView stats={stats} recent={recent} onNavigate={setActivePage} />;
+      case 'Rewards': return <RewardsView stats={stats} onNavigate={setActivePage} />;
+      case 'Wallet': return <WalletView balance={stats.walletBalance} />;
+      case 'History': return <HistoryView items={recent} />;
+      case 'Profile': return <ProfileView />;
+      case 'Settings': return <SettingsView />;
+      case 'Help & Support': return <HelpView />;
+      default:
+        return (
+          <>
+            <Hero today={stats.todayEarnings} goal={stats.dailyGoal} />
+
+            <section className={styles.stats}>
+              <StatCard icon={Wallet} label="Today's Earnings" value={stats.todayEarnings} suffix="VEs" note="↑ 12% vs yesterday" tone="green" />
+              <StatCard icon={Layers} label="Lifetime Earnings" value={stats.lifetimeEarnings} suffix="VEs" note="All time" tone="gold" />
+              <StatCard icon={PlayCircle} label="Ads Watched Today" value={stats.adsWatchedToday} note="↑ 2 vs yesterday" tone="primary" />
+              <StatCard icon={ListChecks} label="Remaining Ads" value={stats.remainingAds} note="Start watching now!" tone="blue" />
+            </section>
+
+            <InfoBanner onBonus={() => setActivePage('Rewards')} />
+
+            <section aria-labelledby="ads-title">
+              <div className={styles.sectionHead}>
+                <h2 id="ads-title">Available Ads {!loading && <span>{availableCount} Ads Available</span>}</h2>
+                <button type="button" className={ads$.refreshBtn} onClick={refresh} disabled={loading}>
+                  <RefreshCw size={14} className={loading ? ads$.spin : ''} /> Refresh
+                </button>
+              </div>
+              {!loading && availableCount === 0 ? (
+                <EmptyState onRefresh={refresh} />
+              ) : (
+                <div className={ads$.grid}>
+                  {loading ? <AdSkeletons /> : ads.map((ad, i) => <AdCard key={ad.id} ad={ad} delay={i * 60} onWatch={setActive} />)}
+                </div>
+              )}
+            </section>
+
+            <section className={styles.insights}>
+              <Streak days={stats.streak} />
+              <RecentEarnings items={recent} onViewAll={() => setActivePage('History')} />
+              <WeeklyEarnings total={stats.weeklyEarnings} />
+            </section>
+
+            <HowItWorks />
+          </>
+        );
+    }
+  };
+
   return (
     <div className={layout.shell}>
-      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <Sidebar open={menuOpen} onClose={() => setMenuOpen(false)} activePage={activePage} onNavigate={setActivePage} onUpgrade={() => setPremiumOpen(true)} />
       <main className={layout.main}>
-        <Topbar balance={stats.walletBalance} onMenu={() => setMenuOpen(true)} />
+        <Topbar balance={stats.walletBalance} onMenu={() => setMenuOpen(true)} activePage={activePage} onNavigate={setActivePage} />
         <div className={styles.content}>
-          <Hero today={stats.todayEarnings} goal={stats.dailyGoal} />
-
-          <section className={styles.stats}>
-            <StatCard icon={Wallet} label="Today's Earnings" value={stats.todayEarnings} suffix="VEs" note="↑ 12% vs yesterday" tone="green" />
-            <StatCard icon={Layers} label="Lifetime Earnings" value={stats.lifetimeEarnings} suffix="VEs" note="All time" tone="gold" />
-            <StatCard icon={PlayCircle} label="Ads Watched Today" value={stats.adsWatchedToday} note="↑ 2 vs yesterday" tone="primary" />
-            <StatCard icon={ListChecks} label="Remaining Ads" value={stats.remainingAds} note="Start watching now!" tone="blue" />
-          </section>
-
-          <InfoBanner />
-
-          <section aria-labelledby="ads-title">
-            <div className={styles.sectionHead}>
-              <h2 id="ads-title">Available Ads {!loading && <span>{availableCount} Ads Available</span>}</h2>
-              <button type="button" className={ads$.refreshBtn} onClick={refresh} disabled={loading}>
-                <RefreshCw size={14} className={loading ? ads$.spin : ''} /> Refresh
-              </button>
-            </div>
-            {!loading && availableCount === 0 ? (
-              <EmptyState onRefresh={refresh} />
-            ) : (
-              <div className={ads$.grid}>
-                {loading ? <AdSkeletons /> : ads.map((ad, i) => <AdCard key={ad.id} ad={ad} delay={i * 60} onWatch={setActive} />)}
-              </div>
-            )}
-          </section>
-
-          <section className={styles.insights}>
-            <Streak days={stats.streak} />
-            <RecentEarnings items={recent} />
-            <WeeklyEarnings total={stats.weeklyEarnings} />
-          </section>
-
-          <HowItWorks />
+          {renderPage()}
         </div>
       </main>
       {active && <AdModal ad={active} onClose={() => setActive(null)} onClaim={handleClaim} />}
+      {premiumOpen && <PremiumModal onClose={() => setPremiumOpen(false)} />}
     </div>
   );
 }
