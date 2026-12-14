@@ -32,7 +32,8 @@
 .bonus { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; text-align: left; cursor: pointer; margin-top: -8px; padding: 12px 16px; border-radius: 14px; text-decoration: none; color: #3a2400; background: linear-gradient(90deg, var(--gold), #ffd98a); font-size: .88rem; flex-wrap: wrap; transition: .2s; }
 .bonus:hover { transform: translateY(-2px); color: #3a2400; }
 
-.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; animation: fade .6s ease both; display: flex; flex-direction: column; }
+.panel { background: linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 45%), var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; animation: fade .6s ease both; display: flex; flex-direction: column; transition: border-color .25s ease, transform .25s ease; }
+.panel:hover { border-color: rgba(167, 139, 250, .35); }
 .panel h6, .how h6 { font-size: .95rem; font-weight: 700; margin: 0 0 12px; display: flex; align-items: center; gap: 6px; justify-content: space-between; }
 .titleIcon { display: inline-flex; align-items: center; gap: 6px; }
 .linkBtn { background: none; border: 0; padding: 0; font-size: .78rem; font-weight: 600; color: var(--primary-2); cursor: pointer; }
@@ -61,7 +62,8 @@
 .barCol { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
 .barVal { font-size: .66rem; color: var(--muted); line-height: 1; }
 .barTrack { flex: 1; width: 100%; max-width: 26px; display: flex; align-items: flex-end; background: rgba(255, 255, 255, .04); border-radius: 6px; overflow: hidden; }
-.barTrack i { width: 100%; border-radius: 6px 6px 0 0; background: rgba(167, 139, 250, .42); transition: height .8s ease; }
+.barTrack i { width: 100%; border-radius: 6px 6px 0 0; background: rgba(167, 139, 250, .45); transition: height .8s ease, filter .2s ease; }
+.barCol:hover .barTrack i { filter: brightness(1.25); }
 .barTrack .peak { background: linear-gradient(180deg, var(--primary-2), var(--primary)); box-shadow: 0 0 12px rgba(124, 92, 255, .45); }
 .barDay { font-size: .72rem; color: var(--muted); line-height: 1; font-weight: 500; }
 
