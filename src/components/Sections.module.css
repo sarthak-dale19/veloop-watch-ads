@@ -7,10 +7,16 @@
 .track { height: 8px; background: rgba(255, 255, 255, .1); border-radius: 99px; max-width: 460px; overflow: hidden; }
 .fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--primary), var(--gold)); transition: width 1s ease; box-shadow: 0 0 14px rgba(255, 194, 71, .5); }
 .heroText small { display: block; margin-top: 6px; color: var(--muted); font-size: .78rem; }
-.art { position: relative; min-height: 130px; display: grid; place-items: center; }
-.screen { width: min(220px, 78%); aspect-ratio: 16/10; border-radius: 16px; background: linear-gradient(135deg, #7c5cff, #a78bfa); display: grid; place-items: center; box-shadow: 0 16px 36px rgba(124, 92, 255, .4); animation: float 4s ease-in-out infinite; }
-.playBtn { width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, .22); display: grid; place-items: center; }
-.coin { position: absolute; right: 6%; bottom: 2%; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; color: #7a4b00; background: radial-gradient(circle at 30% 30%, #ffe08a, var(--gold)); box-shadow: 0 0 24px rgba(255, 194, 71, .6); animation: glow 2.5s ease-in-out infinite; }
+.art { position: relative; min-height: 112px; display: grid; place-items: center; }
+.screen { width: min(190px, 70%); aspect-ratio: 16/10; border-radius: 14px; background: linear-gradient(135deg, #7c5cff, #a78bfa); display: grid; place-items: center; box-shadow: 0 14px 30px rgba(124, 92, 255, .38); animation: float 4s ease-in-out infinite; }
+.playBtn { width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, .22); display: grid; place-items: center; }
+.coin { position: absolute; right: 8%; bottom: 0; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #7a4b00; background: radial-gradient(circle at 30% 30%, #ffe08a, var(--gold)); box-shadow: 0 0 20px rgba(255, 194, 71, .6); animation: glow 2.5s ease-in-out infinite; }
+.pctBadge { font-style: normal; font-weight: 700; font-size: .74rem; color: var(--gold); background: rgba(255, 194, 71, .14); padding: 2px 7px; border-radius: 99px; margin-left: 6px; }
+.milestoneRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; max-width: 460px; margin-top: 6px; }
+.milestoneRow small { margin-top: 0; }
+.milestones { display: inline-flex; gap: 6px; }
+.milestones span { font-size: .68rem; padding: 2px 8px; border-radius: 99px; background: rgba(255, 255, 255, .06); color: var(--muted); border: 1px solid var(--border); }
+.milestoneDone { background: rgba(52, 211, 153, .14) !important; color: var(--green) !important; border-color: rgba(52, 211, 153, .35) !important; font-weight: 600; }
 .spark { position: absolute; color: var(--gold); animation: twinkle 2s ease-in-out infinite; }
 .s1 { top: 10%; right: 12%; } .s2 { top: 30%; left: 6%; animation-delay: .8s; }
 
@@ -59,7 +65,20 @@
 .earnBadge { color: var(--green); font-size: .78rem; background: rgba(52, 211, 153, .12); padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
 .up { font-style: normal; font-size: .72rem; color: var(--green); background: rgba(52, 211, 153, .12); padding: 3px 8px; border-radius: 99px; }
 .bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 138px; margin-top: 14px; align-items: end; }
-.barCol { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+.dayToday span { box-shadow: 0 0 0 2px #14142b, 0 0 0 4px var(--primary-2); }
+.dayToday small { color: var(--primary-2); font-weight: 700; }
+.streakFooter { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+.milestonePreview { font-size: .7rem; color: var(--muted); }
+.claimBtnSm { border: 0; border-radius: 8px; padding: 6px 11px; background: linear-gradient(135deg, var(--gold), #ff9f43); color: #3a2400; font-size: .74rem; font-weight: 700; cursor: pointer; transition: transform .15s ease; }
+.claimBtnSm:hover { transform: translateY(-1px); }
+.claimedBtnSm { border: 1px solid rgba(52, 211, 153, .35); border-radius: 8px; padding: 6px 11px; background: rgba(52, 211, 153, .12); color: var(--green); font-size: .74rem; font-weight: 600; cursor: default; }
+.earnCol { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.statusTag { font-size: .65rem; color: var(--green); }
+.weekMeta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.dateRange { font-size: .74rem; color: var(--muted); }
+.barCol { position: relative; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; outline: none; }
+.barTooltip { position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%); background: #1e1b3a; color: #fff; border: 1px solid rgba(167, 139, 250, .4); padding: 3px 7px; border-radius: 6px; font-size: .66rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s ease; z-index: 10; }
+.barCol:hover .barTooltip, .barCol:focus .barTooltip { opacity: 1; }
 .barVal { font-size: .66rem; color: var(--muted); line-height: 1; }
 .barTrack { flex: 1; width: 100%; max-width: 26px; display: flex; align-items: flex-end; background: rgba(255, 255, 255, .04); border-radius: 6px; overflow: hidden; }
 .barTrack i { width: 100%; border-radius: 6px 6px 0 0; background: rgba(167, 139, 250, .45); transition: height .8s ease, filter .2s ease; }

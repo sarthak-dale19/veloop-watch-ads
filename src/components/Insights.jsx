@@ -5,9 +5,9 @@ import styles from './Sections.module.css';
 
 const DAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 
-/** Daily streak tracker. */
-export function Streak({ days }) {
-  const nextMilestone = 7;
+/** Daily streak tracker with current-day highlight, claimable bonus & milestone preview. */
+export function Streak({ days, claimed, onClaim }) {
+  const nextMilestone = days < 7 ? 7 : 14;
   const remaining = Math.max(nextMilestone - days, 0);
   return (
     <div className={`${styles.panel} ${styles.streakPanel}`}>
@@ -18,23 +18,33 @@ export function Streak({ days }) {
       <div className={styles.streakTop}>
         <div>
           <h3>{days} <small>Days</small></h3>
-          <p className={styles.muted}>{remaining > 0 ? `${remaining} days to +50 VEs bonus` : 'Weekly bonus unlocked!'}</p>
+          <p className={styles.muted}>{remaining > 0 ? `${remaining} days to Day ${nextMilestone} (+50 VEs)` : 'Weekly bonus unlocked!'}</p>
         </div>
-        <div className={styles.streakGift}><Gift size={32} color="#ffc247" /></div>
+        <div className={styles.streakGift}><Gift size={28} color="#ffc247" /></div>
       </div>
       <div className={styles.days}>
-        {DAYS.map((d, i) => (
-          <div key={i} className={`${styles.dayCol} ${i < days ? styles.dayOn : ''}`}>
-            <span>{i < days ? '✓' : d}</span>
-            <small>{d}</small>
-          </div>
-        ))}
+        {DAYS.map((d, i) => {
+          const isDone = i < days;
+          const isToday = i === days - 1;
+          return (
+            <div key={i} className={`${styles.dayCol} ${isDone ? styles.dayOn : ''} ${isToday ? styles.dayToday : ''}`}>
+              <span>{isDone ? '✓' : d}</span>
+              <small>{isToday ? 'Today' : d}</small>
+            </div>
+          );
+        })}
+      </div>
+      <div className={styles.streakFooter}>
+        <span className={styles.milestonePreview}>Next: Day 7 (+50 VEs) • Day 14 (+120 VEs)</span>
+        <button type="button" className={claimed ? styles.claimedBtnSm : styles.claimBtnSm} disabled={claimed} onClick={() => onClaim?.(25)}>
+          {claimed ? 'Bonus Claimed ✓' : 'Claim +25 VEs'}
+        </button>
       </div>
     </div>
   );
 }
 
-/** Recent earnings timeline. */
+/** Recent earnings timeline with transaction ID, date, time, and status. */
 export function RecentEarnings({ items, onViewAll }) {
   return (
     <div className={styles.panel}>
@@ -46,8 +56,14 @@ export function RecentEarnings({ items, onViewAll }) {
         {items.slice(0, 4).map((r) => (
           <li key={r.id}>
             <span className={styles.itemIcon}><CheckCircle2 size={15} color="#34d399" /></span>
-            <span><strong>{r.brand}</strong><small>{r.time}</small></span>
-            <b className={styles.earnBadge}>+{r.reward} VEs</b>
+            <span>
+              <strong>{r.brand}</strong>
+              <small>{r.date} • {r.time} • {r.txnId}</small>
+            </span>
+            <div className={styles.earnCol}>
+              <b className={styles.earnBadge}>+{r.reward} VEs</b>
+              <small className={styles.statusTag}>{r.status || 'Credited'}</small>
+            </div>
           </li>
         ))}
       </ul>
@@ -55,25 +71,30 @@ export function RecentEarnings({ items, onViewAll }) {
   );
 }
 
-/** Weekly earnings bar chart (pure CSS, with visible value & day labels). */
-export function WeeklyEarnings({ total }) {
+/** Weekly earnings bar chart with date range, daily values, tooltips, and accurate comparison. */
+export function WeeklyEarnings({ total, lastWeek = 1068 }) {
   const max = Math.max(...weekly.map((w) => w.value), 1);
+  const diffPct = Math.round(((total - lastWeek) / Math.max(lastWeek, 1)) * 100);
   return (
     <div className={styles.panel}>
       <h6>
         <span className={styles.titleIcon}><TrendingUp size={16} color="#a78bfa" /> Weekly Earnings</span>
-        <em className={styles.up}>+18% vs last week</em>
+        <em className={styles.up}>{diffPct >= 0 ? `+${diffPct}%` : `${diffPct}%`} vs last week</em>
       </h6>
-      <h3>{formatNumber(total)} <small>VEs</small></h3>
+      <div className={styles.weekMeta}>
+        <h3>{formatNumber(total)} <small>VEs</small></h3>
+        <span className={styles.dateRange}>Dec 9 – Dec 15</span>
+      </div>
       <div className={styles.bars}>
         {weekly.map((w, i) => {
           const pct = Math.max(Math.round((w.value / max) * 100), 12);
-          const isPeak = i === weekly.length - 1;
+          const isPeak = i === weekly.length - 2;
           return (
-            <div key={w.day} className={styles.barCol}>
+            <div key={w.day} className={styles.barCol} tabIndex={0}>
+              <div className={styles.barTooltip}>{w.date}: {w.value} VEs</div>
               <small className={styles.barVal}>{w.value}</small>
               <div className={styles.barTrack}>
-                <i className={isPeak ? styles.peak : ''} style={{ height: `${pct}%` }} title={`${w.day}: ${w.value} VEs`} />
+                <i className={isPeak ? styles.peak : ''} style={{ height: `${pct}%` }} />
               </div>
               <span className={styles.barDay}>{w.day}</span>
             </div>

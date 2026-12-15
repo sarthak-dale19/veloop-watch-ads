@@ -1,14 +1,15 @@
 // Realistic dummy data – no backend required.
 export const userStats = {
-  todayEarnings: 96,
+  todayEarnings: 101,
   dailyGoal: 150,
   lifetimeEarnings: 12450,
   weeklyEarnings: 1260,
+  lastWeekEarnings: 1068,
   walletBalance: 2450,
-  adsWatchedToday: 5,
-  totalCompleted: 5,
-  remainingAds: 7,
-  streak: 7,
+  adsWatchedToday: 4,
+  totalCompleted: 4,
+  remainingAds: 5,
+  streak: 5,
 };
 
 // iconKey maps to an icon in components/AdIcon.jsx
@@ -22,16 +23,20 @@ export const ads = [
 ];
 
 export const recentEarnings = [
-  { id: 1, brand: 'FinVerse Pro', reward: 38, time: '10 mins ago' },
-  { id: 2, brand: 'StrideX', reward: 25, time: '15 mins ago' },
-  { id: 3, brand: 'DriveEZ', reward: 20, time: '25 mins ago' },
-  { id: 4, brand: 'Melody Beats', reward: 50, time: '1 hour ago' },
-  { id: 5, brand: 'SafeNet VPN', reward: 18, time: '1 hour ago' },
+  { id: 1, txnId: 'TXN-9041', brand: 'FinVerse Pro', reward: 38, date: 'Dec 15', time: '1:45 PM', status: 'Credited' },
+  { id: 2, txnId: 'TXN-9040', brand: 'StrideX', reward: 25, date: 'Dec 15', time: '1:30 PM', status: 'Credited' },
+  { id: 3, txnId: 'TXN-9039', brand: 'DriveEZ', reward: 20, date: 'Dec 15', time: '1:10 PM', status: 'Credited' },
+  { id: 4, txnId: 'TXN-9038', brand: 'SafeNet VPN', reward: 18, date: 'Dec 15', time: '12:40 PM', status: 'Credited' },
 ];
 
 export const weekly = [
-  { day: 'Mon', value: 120 }, { day: 'Tue', value: 190 }, { day: 'Wed', value: 150 },
-  { day: 'Thu', value: 200 }, { day: 'Fri', value: 210 }, { day: 'Sat', value: 215 }, { day: 'Sun', value: 175 },
+  { day: 'Mon', date: 'Dec 9', value: 120 },
+  { day: 'Tue', date: 'Dec 10', value: 190 },
+  { day: 'Wed', date: 'Dec 11', value: 150 },
+  { day: 'Thu', date: 'Dec 12', value: 200 },
+  { day: 'Fri', date: 'Dec 13', value: 210 },
+  { day: 'Sat', date: 'Dec 14', value: 215 },
+  { day: 'Sun', date: 'Dec 15', value: 175 },
 ];
 
 export const navItems = [

@@ -18,7 +18,7 @@ import ads$ from '../components/Ads.module.css';
 
 /** Watch Ads page – composes all sections. Data comes from useAdsData (dummy). */
 export default function WatchAds() {
-  const { loading, ads, stats, recent, completeAd, refresh } = useAdsData();
+  const { loading, ads, stats, recent, streakClaimed, completeAd, claimStreakBonus, refresh } = useAdsData();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState(null);
   const [activePage, setActivePage] = useState('Watch Ads');
@@ -43,8 +43,8 @@ export default function WatchAds() {
             <Hero today={stats.todayEarnings} goal={stats.dailyGoal} />
 
             <section className={styles.stats}>
-              <StatCard icon={Wallet} label="Today's Earnings" value={stats.todayEarnings} suffix="VEs" note="↑ 12% vs yesterday" tone="green" />
-              <StatCard icon={Layers} label="Lifetime Earnings" value={stats.lifetimeEarnings} suffix="VEs" note="All time" tone="gold" />
+              <StatCard icon={Wallet} label="Today's Earnings" value={stats.todayEarnings} suffix="VEs" note="Matches today's credited ads" tone="green" />
+              <StatCard icon={Layers} label="Lifetime Earnings" value={stats.lifetimeEarnings} suffix="VEs" note="Total earned (incl. withdrawn)" tone="gold" />
               <StatCard icon={PlayCircle} label="Ads Watched Today" value={stats.adsWatchedToday} note="↑ 2 vs yesterday" tone="primary" />
               <StatCard icon={ListChecks} label="Remaining Ads" value={stats.remainingAds} note="Start watching now!" tone="blue" />
             </section>
@@ -68,9 +68,9 @@ export default function WatchAds() {
             </section>
 
             <section className={styles.insights}>
-              <Streak days={stats.streak} />
+              <Streak days={stats.streak} claimed={streakClaimed} onClaim={claimStreakBonus} />
               <RecentEarnings items={recent} onViewAll={() => setActivePage('History')} />
-              <WeeklyEarnings total={stats.weeklyEarnings} />
+              <WeeklyEarnings total={stats.weeklyEarnings} lastWeek={stats.lastWeekEarnings} />
             </section>
 
             <HowItWorks />

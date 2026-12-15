@@ -7,6 +7,7 @@ export default function useAdsData() {
   const [ads, setAds] = useState([]);
   const [stats, setStats] = useState(seedStats);
   const [recent, setRecent] = useState(seedRecent);
+  const [streakClaimed, setStreakClaimed] = useState(false);
 
   const load = useCallback(() => {
     setLoading(true);
@@ -31,8 +32,23 @@ export default function useAdsData() {
       totalCompleted: s.totalCompleted + 1,
       remainingAds: Math.max(s.remainingAds - 1, 0),
     }));
-    setRecent((r) => [{ id: Date.now(), brand: ad.brand, reward: ad.reward, time: 'Just now' }, ...r].slice(0, 5));
+    const txnId = `TXN-${Math.floor(9042 + Math.random() * 900)}`;
+    setRecent((r) => [{ id: Date.now(), txnId, brand: ad.brand, reward: ad.reward, date: 'Dec 15', time: 'Just now', status: 'Credited' }, ...r]);
   }, []);
 
-  return { loading, ads, stats, recent, completeAd, refresh: load };
+  const claimStreakBonus = useCallback((bonus = 25) => {
+    if (streakClaimed) return;
+    setStreakClaimed(true);
+    setStats((s) => ({
+      ...s,
+      todayEarnings: s.todayEarnings + bonus,
+      lifetimeEarnings: s.lifetimeEarnings + bonus,
+      weeklyEarnings: s.weeklyEarnings + bonus,
+      walletBalance: s.walletBalance + bonus,
+    }));
+    const txnId = `TXN-${Math.floor(9042 + Math.random() * 900)}`;
+    setRecent((r) => [{ id: Date.now(), txnId, brand: 'Daily Streak Bonus', reward: bonus, date: 'Dec 15', time: 'Just now', status: 'Credited' }, ...r]);
+  }, [streakClaimed]);
+
+  return { loading, ads, stats, recent, streakClaimed, completeAd, claimStreakBonus, refresh: load };
 }
